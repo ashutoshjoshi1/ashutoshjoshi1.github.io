@@ -1,68 +1,39 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
-import { PROJECTS, CONTACT, EDUCATION } from "./lib/data";
+import { PROJECTS, CONTACT, EDUCATION, SKILLS } from "./lib/data";
 import "./globals.css";
-
-/* Clash Grotesk (Indian Type Foundry, ITF Free Font License via Fontshare)
-   sets the name, the headings and the interface at a light 400/500;
-   Gambetta (same foundry and licence) sets the reading. */
-const sansFont = localFont({
-  src: [
-    { path: "../public/fonts/ClashGrotesk-Regular.woff2", weight: "400", style: "normal" },
-    { path: "../public/fonts/ClashGrotesk-Medium.woff2", weight: "500", style: "normal" },
-  ],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const serifFont = localFont({
-  src: [
-    { path: "../public/fonts/Gambetta-Regular.woff2", weight: "400", style: "normal" },
-    { path: "../public/fonts/Gambetta-Italic.woff2", weight: "400", style: "italic" },
-    { path: "../public/fonts/Gambetta-Medium.woff2", weight: "500", style: "normal" },
-  ],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-/* hidden entrance states apply only once this has run, so the page reads
-   in full without JavaScript */
-const JS_GATE = "document.documentElement.classList.add('js')";
 
 const SITE_URL = "https://ashutoshjoshi1.github.io";
 const DESCRIPTION =
-  "Ashutosh Joshi is a software engineer for AI/ML systems at SciGlob (NASA). He architected a production LLM inference platform on vLLM (+87% throughput per GPU, −60% serving cost) and builds machine learning for 300+ NASA Pandora instruments. Based in Baltimore, MD.";
+  "Ashutosh Joshi is a software engineer with 5+ years across software development, machine learning, data engineering and full-stack development. He builds the ML and data systems behind NASA's Pandora network at SciGlob. Based in Columbia, MD.";
 const SHORT_DESCRIPTION =
-  "Software engineer, AI/ML systems. LLM inference on vLLM (+87% throughput per GPU, −60% serving cost), GPU orchestration in Go and Kubernetes, and production ML for NASA.";
+  "Software engineer: machine learning, data engineering and full-stack development. Python, SQL, C++, TypeScript; production ML and LLM systems for NASA's Pandora network.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Ashutosh Joshi — LLM Inference & AI/ML Systems Engineer",
+  title: "Ashutosh Joshi — Software Engineer | Machine Learning, Data & Full-Stack",
   description: DESCRIPTION,
   keywords: [
     "Ashutosh Joshi",
-    "AI/ML Systems Engineer",
-    "LLM Inference Engineer",
-    "Machine Learning Engineer",
     "Software Engineer",
-    "vLLM",
-    "SGLang",
-    "TensorRT-LLM",
-    "LLM serving",
-    "GPU",
-    "CUDA",
-    "Kubernetes",
-    "Go",
-    "Quantization",
-    "Speculative decoding",
-    "NASA",
-    "SciGlob",
-    "Pandora spectrometer",
+    "Machine Learning Engineer",
+    "Data Engineer",
+    "Full-Stack Engineer",
+    "AI/ML Systems Engineer",
+    "Data Scientist",
+    "Python",
+    "SQL",
+    "C++",
+    "TypeScript",
     "PyTorch",
     "RAG",
-    "C++",
-    "Python",
-    "Baltimore MD",
+    "FastAPI",
+    "React",
+    "Next.js",
+    "Kubernetes",
+    "AWS",
+    "NASA",
+    "SciGlob",
+    "Columbia MD",
   ],
   alternates: { canonical: "/" },
   category: "technology",
@@ -90,26 +61,26 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Ashutosh Joshi — LLM Inference & AI/ML Systems",
+    title: "Ashutosh Joshi — Software Engineer",
     description: SHORT_DESCRIPTION,
     url: SITE_URL,
     siteName: "Ashutosh Joshi",
     locale: "en_US",
     type: "website",
     images: [
-      { url: "/images/og-aj.png", width: 1200, height: 630, alt: "Ashutosh Joshi — LLM inference and AI/ML systems" },
+      { url: "/images/og-aj.png", width: 1200, height: 630, alt: "Ashutosh Joshi — Software Engineer" },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ashutosh Joshi — LLM Inference & AI/ML Systems",
+    title: "Ashutosh Joshi — Software Engineer",
     description: SHORT_DESCRIPTION,
     images: ["/images/og-aj.png"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#eae8e3",
+  themeColor: "#ffffff",
   initialScale: 1,
   width: "device-width",
 };
@@ -132,29 +103,12 @@ const JSON_LD = {
       },
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Baltimore",
+        addressLocality: "Columbia",
         addressRegion: "MD",
         addressCountry: "US",
       },
       sameAs: [CONTACT.github, CONTACT.linkedin],
-      knowsAbout: [
-        "LLM Inference",
-        "vLLM",
-        "SGLang",
-        "TensorRT-LLM",
-        "GPU Systems",
-        "CUDA",
-        "Kubernetes",
-        "Quantization",
-        "Speculative Decoding",
-        "Machine Learning",
-        "Computer Vision",
-        "Retrieval-Augmented Generation",
-        "Python",
-        "C++",
-        "Go",
-        "TypeScript",
-      ],
+      knowsAbout: SKILLS.map((group) => group.label),
       alumniOf: EDUCATION.map((degree) => ({ "@type": "CollegeOrUniversity", name: degree.school })),
     },
     {
@@ -193,10 +147,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sansFont.variable} ${serifFont.variable} overscroll-y-none`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: JS_GATE }} />
-      </head>
+    <html lang="en">
       <body>
         {children}
         <script
